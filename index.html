@@ -3,129 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f5b45">
-<meta name="description" content="A bilingual delivery messaging helper for WhatsApp and SMS.">
+<meta name="theme-color" content="#0F5132">
+<meta name="description" content="MyMessenger — a bilingual delivery messaging helper for WhatsApp and SMS.">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
-<title>Delivery Messenger</title>
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>MyMessenger</title>
 <style>
-:root{--green:#0f5b45;--green2:#16835e;--ink:#172b25;--muted:#66756f;--bg:#f2f6f3;--card:#fff;--line:#dce7e0;--soft:#eaf4ee;--amber:#f6bd45;--danger:#a53b32}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:linear-gradient(135deg,#0b4938,#16835e);color:white;padding:20px 17px 23px;border-radius:0 0 23px 23px}
-.head,main{max-width:680px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:25px}
-h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-.4px}.sub{color:#d7eee4;font-size:13px;margin-top:3px}
-main{padding:15px 13px 32px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:0 3px 12px #143c2b08}
-h2{font-size:15px;margin:0 0 12px;font-weight:800}.step{color:var(--green2);margin-right:5px}
-.grid{display:grid;grid-template-columns:1fr 1.45fr;gap:9px}
-.field{margin-bottom:11px}label{display:block;font-size:12px;font-weight:750;color:#43544d;margin:0 0 6px}
-input,select,textarea{width:100%;border:1px solid #cbd9d1;border-radius:11px;background:#fff;padding:11px 12px;font:inherit;color:var(--ink);outline:none;min-width:0}
-input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #16835e1a}
-textarea{min-height:175px;resize:vertical;line-height:1.5}
-.hint,.note{font-size:11px;color:var(--muted);line-height:1.5}.pills{display:flex;gap:7px;flex-wrap:wrap}
-.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#fff;color:#40514b;font-size:12px;font-weight:700;cursor:pointer}
-.pill.active{background:var(--soft);border-color:#83b69d;color:#0b6045}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
-button{border:0;border-radius:12px;padding:13px 12px;font:750 14px system-ui;cursor:pointer}
-.primary{background:var(--green);color:white}.secondary{background:#eaf1ed;color:#15513f}.outline{background:white;border:1px solid var(--line);color:var(--green)}
-button:active{transform:scale(.99)}.status{font-size:12px;color:var(--green);min-height:17px;margin-top:8px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.smallbtn{padding:8px 10px;font-size:12px}.template-tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:5px 10px 18px}
-@media(max-width:390px){.grid{grid-template-columns:1fr 1.2fr}.actions{grid-template-columns:1fr}.card{padding:13px}}
+:root{color-scheme:light;--green:#0F5132;--green2:#198754;--ink:#17251f;--muted:#66756e;--bg:#f2f6f3;--card:#fff;--line:#dce7e0;--soft:#eaf4ee;--field:#fff;--danger:#b33d36;--shadow:0 3px 14px #143c2b0b}
+:root[data-theme="night"]{color-scheme:dark;--green:#198754;--green2:#32b879;--ink:#f5faf7;--muted:#aab8b1;--bg:#0F1412;--card:#18201D;--line:#2d3a34;--soft:#22372d;--field:#232E2A;--danger:#ff8278;--shadow:0 3px 14px #0005}
+*{box-sizing:border-box}html{background:var(--bg);transition:background .22s,color .22s}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .22s,color .22s}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(135deg,#0F5132,#198754);color:#fff;padding:15px 15px 19px;border-radius:0 0 23px 23px;box-shadow:0 5px 18px #0f513222}.head,main{max-width:680px;margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:11px;min-width:0}.logo{width:44px;height:44px;border-radius:14px;overflow:hidden;flex:none}.logo img{width:100%;height:100%;display:block}h1{font-size:22px;margin:0;font-weight:850;letter-spacing:-.5px}.sub{color:#d7eee4;font-size:12px;margin-top:2px}.head-actions{display:flex;gap:7px}.icon-btn{width:39px;height:39px;border-radius:50%;padding:0;display:grid;place-items:center;background:#ffffff20;border:1px solid #ffffff3b;color:#fff;font-size:19px}.icon-btn:active{transform:scale(.96)}main{padding:14px 13px 30px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow);transition:background .22s,border-color .22s}.card h2{font-size:15px;margin:0 0 12px;font-weight:800}.step{color:var(--green2);margin-right:5px}.grid{display:grid;grid-template-columns:1fr 1.45fr;gap:9px}.field{margin-bottom:11px;min-width:0}label{display:block;font-size:12px;font-weight:750;color:var(--muted);margin:0 0 6px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--field);padding:11px 12px;color:var(--ink);outline:none;min-width:0;transition:background .22s,border-color .18s,color .22s}input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #19875420}textarea{min-height:155px;resize:vertical;line-height:1.5}.hint,.note{font-size:11px;color:var(--muted);line-height:1.5}.pills,.chips{display:flex;gap:7px;flex-wrap:wrap}.pill,.chip{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--field);color:var(--ink);font-size:12px;font-weight:750}.pill.active{background:var(--soft);border-color:#65a985;color:var(--green2)}.chip{padding:7px 11px;color:var(--green2)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}button.primary,button.secondary,button.outline{border:0;border-radius:12px;padding:13px 12px;font-weight:800;font-size:14px}.primary{background:var(--green);color:#fff}.secondary{background:var(--soft);color:var(--green2)}.outline{background:var(--field);border:1px solid var(--line)!important;color:var(--green2)}button:active{transform:scale(.99)}.status{font-size:12px;color:var(--green2);min-height:17px;margin-top:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.smallbtn{padding:8px 10px!important;font-size:12px!important}.phone-line{display:flex;gap:7px;align-items:stretch}.prefix{display:flex;align-items:center;justify-content:center;min-width:53px;padding:0 10px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--green2);font-weight:850}.input-wrap{position:relative;flex:1;min-width:0}.input-wrap input{padding-right:39px;height:100%}.clear-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:27px;height:27px;border-radius:50%;padding:0;background:var(--soft);color:var(--muted);font-size:18px;line-height:1;border:0;display:grid;place-items:center}.paste-btn{padding:0 13px;border-radius:11px;background:var(--soft);color:var(--green2);font-size:12px;font-weight:800;border:1px solid var(--line);white-space:nowrap}.merchant-wrap{position:relative}.merchant-wrap input{padding-right:39px}.merchant-wrap .clear-btn{right:7px}.template-tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.log-list{display:grid;gap:8px;margin-top:10px}.log-item{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--field);display:flex;align-items:center;justify-content:space-between;gap:8px}.log-item strong{display:block;font-size:12px}.log-item small{display:block;color:var(--muted);font-size:11px}.log-item button{padding:8px 10px;border-radius:9px;background:var(--soft);color:var(--green2);font-size:11px;font-weight:800;border:0}details summary{font-weight:800;font-size:14px;cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}details summary:after{content:'＋';float:right;color:var(--green2)}details[open] summary:after{content:'−'}footer{text-align:center;color:var(--muted);font-size:11px;padding:5px 10px 18px}.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17251f;color:white;padding:11px 15px;border-radius:12px;font-size:12px;max-width:calc(100% - 30px);z-index:30;box-shadow:0 5px 20px #0003;transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1.2fr}.actions{grid-template-columns:1fr}.card{padding:13px}.paste-btn{padding:0 10px}.head-actions{gap:5px}}
 </style>
 </head>
 <body>
 <header><div class="head">
- <div class="brand"><div class="logo">📦</div><div><h1>Delivery Messenger</h1><div class="sub">Quick, clear delivery communication</div></div></div>
+ <div class="brand"><div class="logo"><img src="./icon-192.png" alt="MyMessenger"></div><div><h1>MyMessenger</h1><div class="sub">Quick, clear delivery communication</div></div></div>
+ <div class="head-actions"><button class="icon-btn" id="floatBtn" aria-label="Open Float Window" title="Float Window">⧉</button><button class="icon-btn" id="themeBtn" aria-label="Toggle day and night mode" title="Day / Night mode">☾</button></div>
 </div></header>
 <main>
 <section class="card">
  <h2><span class="step">01</span> Recipient</h2>
- <div class="grid">
-  <div class="field"><label for="dial">Country code</label><select id="dial"><option value="60">Malaysia (+60)</option><option value="65">Singapore (+65)</option><option value="62">Indonesia (+62)</option><option value="66">Thailand (+66)</option><option value="91">India (+91)</option><option value="1">USA / Canada (+1)</option><option value="44">UK (+44)</option></select></div>
-  <div class="field"><label for="phone">Phone number</label><input id="phone" inputmode="tel" autocomplete="tel-national" placeholder="0123456789"></div>
- </div>
- <div class="hint">For Malaysian numbers, enter 012… or 12… . The app formats the country code for WhatsApp/SMS.</div>
+ <div class="field"><label for="phone">Phone number</label><div class="phone-line"><span class="prefix">+60</span><div class="input-wrap"><input id="phone" inputmode="tel" autocomplete="tel-national" placeholder="12 345 6789" aria-label="Malaysia phone number"><button class="clear-btn" id="clearPhone" aria-label="Clear phone number">×</button></div><button class="paste-btn" id="pastePhone">Paste</button></div></div>
+ <div class="hint">Malaysia numbers only. Enter 012… or 12…; the app converts the number to international format for WhatsApp and SMS.</div>
 </section>
 <section class="card">
  <h2><span class="step">02</span> Delivery details</h2>
  <div class="grid">
   <div class="field"><label for="platform">Platform</label><select id="platform"><option>uParcel</option><option>Ninja Van</option><option>Lalamove</option><option>GrabExpress</option><option>Other delivery</option></select></div>
-  <div class="field"><label for="merchant">Merchant / sender</label><input id="merchant" placeholder="e.g. Konica Minolta"></div>
+  <div class="field"><label for="merchant">Merchant / sender</label><div class="merchant-wrap"><input id="merchant" placeholder="e.g. Konica Minolta"><button class="clear-btn" id="clearMerchant" aria-label="Clear merchant">×</button></div></div>
  </div>
- <div class="field"><label>Message language</label><div class="pills"><button class="pill active" data-lang="both">English + BM</button><button class="pill" data-lang="en">English</button><button class="pill" data-lang="bm">Bahasa Malaysia</button></div></div>
+ <div class="chips" aria-label="Merchant shortcuts"><button class="chip" data-merchant="Konica Minolta">Konica Minolta</button><button class="chip" data-merchant="Rubix">Rubix</button></div>
+ <div class="field" style="margin-top:13px;margin-bottom:0"><label>Message language</label><div class="pills"><button class="pill active" data-lang="both">English + BM</button><button class="pill" data-lang="en">English</button><button class="pill" data-lang="bm">Bahasa Malaysia</button></div></div>
 </section>
 <section class="card">
  <div class="row"><h2><span class="step">03</span> Message library</h2><button class="outline smallbtn" id="saveTemplate">Save current</button></div>
- <div class="field"><label for="template">Choose a message</label><select id="template">
+ <div class="field"><label>Quick templates</label><div class="pills" id="quickPills"><button class="pill active" data-template="onway">On the Way</button><button class="pill" data-template="arrived">Arrived</button><button class="pill" data-template="b2b">B2B / Office</button><button class="pill" data-template="guardhouse">Guardhouse / Lobby</button></div></div>
+ <div class="field"><label for="template">All message templates</label><select id="template">
   <option value="onway">Parcel on the way</option><option value="soon">Arriving soon</option><option value="noanswer">Could not reach customer</option><option value="arrived">Driver has arrived</option><option value="delivered">Parcel delivered</option><option value="toner">Toner collection</option><option value="custom">Custom message</option>
  </select></div>
- <div class="field"><label for="message">Message preview — editable</label><textarea id="message" spellcheck="true"></textarea></div>
+ <div class="field"><label for="message">Message preview — editable (English + BM)</label><textarea id="message" spellcheck="true"></textarea></div>
  <div class="actions"><button class="primary" id="wa">Open WhatsApp</button><button class="secondary" id="sms">Open SMS</button></div>
  <div class="status" id="status" aria-live="polite"></div>
 </section>
 <section class="card">
+ <details id="sentDetails"><summary>Sent Today <span id="sentCount" class="note">(0)</span></summary><div id="sentList" class="log-list"></div><p class="note">Saved only on this device. Reopen a previous WhatsApp/SMS draft without retyping.</p></details>
+</section>
+<section class="card">
  <div class="row"><h2><span class="step">04</span> Saved preferences</h2><button class="outline smallbtn" id="clearSaved">Clear saved data</button></div>
- <p class="note">Your preferred platform, merchant, language and saved custom messages are stored only in this browser on this phone. Recipient phone numbers are not saved.</p>
+ <p class="note">Your preferred platform, merchant, language and saved custom messages are stored only in this browser on this phone. Sent Today also stores the phone number and message locally on this device so you can reopen a recent draft.</p>
  <div id="savedList" class="note"></div>
 </section>
 <section class="card">
  <h2>Privacy and sending</h2>
  <p class="note">This app does not access your contacts or send messages automatically. It prepares a message and opens WhatsApp or SMS. Check the recipient and message, then press Send yourself. Contact customers only where permitted by the delivery platform and the recipient's communication preferences. Unsolicited messages can lead to spam reports or account restrictions.</p>
 </section>
-<footer>Delivery Messenger 2.0 · No ads · No account · Local preferences</footer>
-</main>
+<footer>MyMessenger · No ads · No account · Local preferences</footer>
+</main><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=id=>document.getElementById(id);
 const KEY='deliveryMessengerSettingsV2';
-let lang='both';
+const THEME_KEY='myMessengerThemeV1';
+const LOG_KEY='myMessengerSentTodayV1';
+let lang='both',toastTimer;
 const defaults={
  onway:{en:m=>`Salam / Hi!\n\nI'm your delivery driver for ${$('platform').value}. I have a parcel from ${m} coming your way.\n\nPlease get ready to receive the parcel. See you soon. Thank you!`,bm:m=>`Salam / Hai!\n\nSaya pemandu penghantaran ${$('platform').value} anda. Saya mempunyai bungkusan daripada ${m} untuk dihantar kepada anda.\n\nSila bersedia untuk menerima bungkusan. Jumpa sebentar lagi. Terima kasih!`},
  soon:{en:m=>`Salam / Hi!\n\nI'm your ${$('platform').value} delivery driver. I should arrive shortly with your parcel from ${m}. Please be ready to receive it. Thank you!`,bm:m=>`Salam / Hai!\n\nSaya pemandu penghantaran ${$('platform').value} anda. Saya akan tiba dengan bungkusan daripada ${m} sebentar lagi. Sila bersedia untuk menerimanya. Terima kasih!`},
  noanswer:{en:m=>`Salam / Hi!\n\nI'm your ${$('platform').value} delivery driver. I tried calling about your parcel from ${m}, but couldn't reach you. Please let me know when you're available to receive it. Thank you.`,bm:m=>`Salam / Hai!\n\nSaya pemandu penghantaran ${$('platform').value} anda. Saya telah cuba menghubungi anda berkenaan bungkusan daripada ${m}, tetapi tidak berjaya. Sila maklumkan apabila anda boleh menerima bungkusan. Terima kasih.`},
  arrived:{en:m=>`Salam / Hi!\n\nI'm your ${$('platform').value} delivery driver. I've arrived at the delivery location with your parcel from ${m}. Please come and receive it. Thank you.`,bm:m=>`Salam / Hai!\n\nSaya pemandu penghantaran ${$('platform').value} anda. Saya telah tiba di lokasi penghantaran dengan bungkusan daripada ${m}. Sila datang untuk menerimanya. Terima kasih.`},
  delivered:{en:m=>`Salam / Hi!\n\nYour parcel from ${m} has been delivered. Thank you, and have a good day!`,bm:m=>`Salam / Hai!\n\nBungkusan daripada ${m} telah berjaya dihantar. Terima kasih dan semoga hari anda baik!`},
- toner:{en:()=>`Hi! I'm your uParcel courier picking up on behalf of Konica. I'll be arriving shortly to collect the toner cartridges. Thank you so much!`,bm:()=>`Hi! Saya kurier uParcel yang datang bagi pihak Konica untuk ambil katrij toner. Saya akan sampai sebentar lagi ya. Terima kasih!`}
+ toner:{en:()=>`Hi! I'm your uParcel courier picking up on behalf of Konica. I'll be arriving shortly to collect the toner cartridges. Thank you so much!`,bm:()=>`Hi! Saya kurier uParcel yang datang bagi pihak Konica untuk ambil katrij toner. Saya akan sampai sebentar lagi ya. Terima kasih!`},
+ b2b:{en:m=>`Salam / Hi!\n\nI'm your ${$('platform').value} delivery driver. I have a delivery from ${m} for your office. Please let me know the appropriate person or reception desk to receive the parcel. Thank you.`,bm:m=>`Salam / Hai!\n\nSaya pemandu penghantaran ${$('platform').value}. Saya mempunyai penghantaran daripada ${m} untuk pejabat anda. Sila maklumkan kepada saya siapa yang boleh menerima bungkusan ini atau lokasi kaunter penerimaan. Terima kasih.`},
+ guardhouse:{en:m=>`Salam / Hi!\n\nI'm your ${$('platform').value} delivery driver with a parcel from ${m}. I've arrived at your building. May I leave the parcel at the guardhouse or lobby, subject to your approval? Thank you.`,bm:m=>`Salam / Hai!\n\nSaya pemandu penghantaran ${$('platform').value} dengan bungkusan daripada ${m}. Saya telah tiba di bangunan anda. Boleh saya tinggalkan bungkusan di pondok pengawal atau lobi, dengan kebenaran anda? Terima kasih.`}
 };
+function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
 function readSaved(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
 function saveSettings(){const s=readSaved();s.platform=$('platform').value;s.merchant=$('merchant').value;s.lang=lang;localStorage.setItem(KEY,JSON.stringify(s));renderSaved()}
 function renderSaved(){const s=readSaved();$('savedList').textContent=(s.platform||s.merchant)?`Saved platform: ${s.platform||'not set'} · Merchant: ${s.merchant||'not set'} · Language: ${s.lang||'both'}`:'No preferences saved yet.'}
-function populateCustomTemplates(){
- const select=$('template');
- const old=[...select.querySelectorAll('option[data-saved="1"]')];
- old.forEach(o=>o.remove());
- const saved=readSaved().customTemplates||[];
- if(saved.length){
-  const group=document.createElement('optgroup');group.label='Saved messages';
-  saved.forEach((item,i)=>{const opt=document.createElement('option');opt.value='saved:'+i;opt.textContent=item.name;opt.dataset.saved='1';group.appendChild(opt)});
-  select.appendChild(group);
- }
-}
-function render(){
- const type=$('template').value;
- if(type==='custom')return;
- if(type.startsWith('saved:')){
-  const i=Number(type.split(':')[1]);const items=readSaved().customTemplates||[];
-  $('message').value=items[i]?.text||'';return;
- }
- const m=$('merchant').value.trim()||'the sender';
- const t=defaults[type];if(!t)return;
- const en=t.en(m),bm=t.bm(m);
- $('message').value=lang==='en'?en:lang==='bm'?bm:en+'\n\n——————————\n\n'+bm;
-}
-function number(){let raw=$('phone').value.replace(/\D/g,'');const dial=$('dial').value;if(!raw)return '';if(dial==='60'&&raw.startsWith('0'))raw=raw.slice(1);if(raw.startsWith(dial))return raw;return dial+raw}
-function valid(){const n=number();if(!n||n.length<8){$('status').textContent='Enter a valid phone number first.';return null}if(!$('message').value.trim()){$('status').textContent='Enter a message first.';return null}return n}
+function populateCustomTemplates(){const select=$('template');[...select.querySelectorAll('option[data-saved="1"]')].forEach(o=>o.remove());const saved=readSaved().customTemplates||[];if(saved.length){const group=document.createElement('optgroup');group.label='Saved messages';saved.forEach((item,i)=>{const opt=document.createElement('option');opt.value='saved:'+i;opt.textContent=item.name;opt.dataset.saved='1';group.appendChild(opt)});select.appendChild(group)}}
+function updateQuickPills(){const t=$('template').value;document.querySelectorAll('[data-template]').forEach(b=>b.classList.toggle('active',b.dataset.template===t))}
+function render(){const type=$('template').value;if(type==='custom'){updateQuickPills();return}if(type.startsWith('saved:')){const i=Number(type.split(':')[1]);const items=readSaved().customTemplates||[];$('message').value=items[i]?.text||'';updateQuickPills();return}const m=$('merchant').value.trim()||'the sender';const t=defaults[type];if(!t)return;const en=t.en(m),bm=t.bm(m);$('message').value=lang==='en'?en:lang==='bm'?bm:en+'\n\n——————————\n\n'+bm;updateQuickPills()}
+function number(){let raw=$('phone').value.replace(/\D/g,'');if(!raw)return '';if(raw.startsWith('00'))raw=raw.slice(2);if(raw.startsWith('60'))return raw;if(raw.startsWith('0'))raw=raw.slice(1);return '60'+raw}
+function valid(){const n=number();if(!n||n.length<10||n.length>12||!n.startsWith('60')){$('status').textContent='Enter a valid Malaysian phone number first.';return null}if(!$('message').value.trim()){$('status').textContent='Enter a message first.';return null}return n}
+function getLog(){try{return JSON.parse(localStorage.getItem(LOG_KEY)||'[]')}catch(e){return []}}
+function addLog(channel,n){const now=new Date(),today=now.toLocaleDateString('en-CA');let logs=getLog().filter(x=>x.day===today);logs.unshift({id:Date.now(),day:today,time:now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),phone:n,merchant:$('merchant').value.trim()||'No merchant',platform:$('platform').value,template:$('template').selectedOptions[0]?.textContent||'Message',message:$('message').value,channel});localStorage.setItem(LOG_KEY,JSON.stringify(logs.slice(0,30)));renderLog()}
+function renderLog(){const logs=getLog(),today=new Date().toLocaleDateString('en-CA'),items=logs.filter(x=>x.day===today);$('sentCount').textContent=`(${items.length})`;$('sentList').innerHTML='';if(!items.length){$('sentList').textContent='No drafts opened today.';return}items.forEach(item=>{const row=document.createElement('div');row.className='log-item';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=`${item.merchant} · ${item.time}`;const small=document.createElement('small');small.textContent=`${item.phone} · ${item.template} · ${item.channel.toUpperCase()}`;info.append(strong,small);const btn=document.createElement('button');btn.textContent='Reopen';btn.addEventListener('click',()=>{ $('phone').value=item.phone.replace(/^60/,'0');$('merchant').value=item.merchant==='No merchant'?'':item.merchant;$('platform').value=item.platform;$('message').value=item.message;$('template').value='custom';$('status').textContent='Previous message restored. Review before sending.';window.scrollTo({top:0,behavior:'smooth'})});row.append(info,btn);$('sentList').append(row)})}
+function openWhatsApp(n,msg){addLog('WhatsApp',n);window.location.href=`https://wa.me/${n}?text=${encodeURIComponent(msg)}`;$('status').textContent='WhatsApp is opening. Check the number and message, then press Send.'}
+function openSms(n,msg){addLog('SMS',n);window.location.href=`sms:+${n}?body=${encodeURIComponent(msg)}`;$('status').textContent='Your SMS app should open. Review the message before sending.'}
 function loadSaved(){const s=readSaved();if(s.platform)$('platform').value=s.platform;if(s.merchant)$('merchant').value=s.merchant;if(s.lang){lang=s.lang;document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang))}}
-$('template').addEventListener('change',render);
-$('merchant').addEventListener('input',()=>{if($('template').value!=='custom')render();saveSettings()});
-$('platform').addEventListener('change',()=>{if($('template').value!=='custom')render();saveSettings()});
+$('template').addEventListener('change',render);$('merchant').addEventListener('input',()=>{if($('template').value!=='custom')render();saveSettings()});$('platform').addEventListener('change',()=>{if($('template').value!=='custom')render();saveSettings()});
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;document.querySelectorAll('[data-lang]').forEach(x=>x.classList.toggle('active',x===b));render();saveSettings()}));
-$('wa').addEventListener('click',()=>{const n=valid();if(!n)return;window.location.href=`https://wa.me/${n}?text=${encodeURIComponent($('message').value)}`;$('status').textContent='WhatsApp is opening. Check the number and message, then press Send.'});
-$('sms').addEventListener('click',()=>{const n=valid();if(!n)return;window.location.href=`sms:${n}?body=${encodeURIComponent($('message').value)}`;$('status').textContent='Your SMS app should open. Review the message before sending.'});
-$('saveTemplate').addEventListener('click',()=>{const s=readSaved();s.customTemplates=s.customTemplates||[];const name=prompt('Name this saved message:');if(!name)return;s.customTemplates.push({name,text:$('message').value});localStorage.setItem(KEY,JSON.stringify(s));populateCustomTemplates();$('template').value='saved:'+(s.customTemplates.length-1);$('status').textContent='Saved on this phone and added to the message list.';renderSaved()});
-$('clearSaved').addEventListener('click',()=>{if(confirm('Clear saved preferences and custom messages on this phone?')){localStorage.removeItem(KEY);$('status').textContent='Saved data cleared.';renderSaved()}});
-loadSaved();populateCustomTemplates();render();renderSaved();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+document.querySelectorAll('[data-template]').forEach(b=>b.addEventListener('click',()=>{$('template').value=b.dataset.template;render()}));document.querySelectorAll('[data-merchant]').forEach(b=>b.addEventListener('click',()=>{$('merchant').value=b.dataset.merchant;$('template').value=$('template').value==='custom'?'onway':$('template').value;render();saveSettings()}));
+$('wa').addEventListener('click',()=>{const n=valid();if(n)openWhatsApp(n,$('message').value)});$('sms').addEventListener('click',()=>{const n=valid();if(n)openSms(n,$('message').value)});
+$('saveTemplate').addEventListener('click',()=>{const s=readSaved();s.customTemplates=s.customTemplates||[];const name=prompt('Name this saved message:');if(!name)return;s.customTemplates.push({name,text:$('message').value});localStorage.setItem(KEY,JSON.stringify(s));populateCustomTemplates();$('template').value='saved:'+(s.customTemplates.length-1);$('status').textContent='Saved on this phone and added to the message list.';renderSaved();updateQuickPills()});
+$('clearSaved').addEventListener('click',()=>{if(confirm('Clear saved preferences and custom messages on this phone?')){localStorage.removeItem(KEY);$('status').textContent='Saved preferences and custom messages cleared. Sent Today history and theme preference were not changed.';renderSaved();populateCustomTemplates()}});
+$('clearPhone').addEventListener('click',()=>{$('phone').value='';$('phone').focus()});$('clearMerchant').addEventListener('click',()=>{$('merchant').value='';if($('template').value!=='custom')render();saveSettings()});
+$('pastePhone').addEventListener('click',async()=>{try{const value=await navigator.clipboard.readText();if(!value.trim()){toast('Clipboard is empty.');return}let digits=value.replace(/\D/g,'');if(digits.startsWith('0060'))digits=digits.slice(2);if(digits.startsWith('60'))digits=digits.slice(2);if(digits.startsWith('0'))digits=digits.slice(1);$('phone').value=digits;toast('Phone number pasted and formatted.')}catch(e){toast('Clipboard access blocked. Copy the number, then long-press the phone field and tap Paste.')}});
+$('themeBtn').addEventListener('click',()=>{const night=document.documentElement.dataset.theme!=='night';document.documentElement.dataset.theme=night?'night':'day';localStorage.setItem(THEME_KEY,night?'night':'day');$('themeBtn').textContent=night?'☀':'☾';$('themeBtn').title=night?'Switch to Day Mode':'Switch to Night Mode';document.querySelector('meta[name="theme-color"]').content=night?'#0F1412':'#0F5132'});
+function populateFloatWindow(win){const d=win.document;d.open();d.write(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyMessenger Float</title><style>*{box-sizing:border-box}body{margin:0;padding:12px;background:#f2f6f3;color:#17251f;font:14px system-ui}h3{margin:0 0 10px;color:#0F5132;font-size:15px}.line{display:flex;gap:6px;margin-bottom:9px}input,select,button{font:inherit;border-radius:9px;padding:10px;border:1px solid #d5e2da;min-width:0}input{flex:1;width:100%}button{background:#eaf4ee;color:#0F5132;font-weight:750}.paste{white-space:nowrap}.open{width:100%;background:#0F5132;color:white;border:0}.label{font-size:11px;font-weight:700;color:#596a62;display:block;margin:8px 0 4px}.hint{font-size:10px;color:#68776f;margin-top:8px}</style></head><body><h3>MyMessenger · Quick Send</h3><label class="label">Phone number</label><div class="line"><input id="pipPhone" inputmode="tel" placeholder="0123456789"><button class="paste" id="pipPaste">Paste</button></div><label class="label">Quick Template</label><select id="pipTemplate"><option value="onway">On the Way</option><option value="arrived">Arrived</option><option value="b2b">B2B / Office</option><option value="guardhouse">Guardhouse / Lobby</option><option value="soon">Arriving soon</option><option value="noanswer">Could not reach customer</option><option value="delivered">Parcel delivered</option><option value="toner">Toner collection</option></select><button class="open" id="pipOpen">Open WhatsApp</button><div class="hint">Uses the main app's platform and merchant details. Review the message before sending.</div></body></html>`);d.close();const phone=d.getElementById('pipPhone');phone.value=$('phone').value;const sel=d.getElementById('pipTemplate');sel.value=defaults[$('template').value]?$('template').value:'onway';d.getElementById('pipPaste').addEventListener('click',async()=>{try{let v=await win.navigator.clipboard.readText();let n=v.replace(/\D/g,'');if(n.startsWith('60'))n=n.slice(2);if(n.startsWith('0'))n=n.slice(1);phone.value=n}catch(e){toast('In the floating window, long-press the phone field and choose Paste.')}});d.getElementById('pipOpen').addEventListener('click',()=>{const n=phone.value.replace(/\D/g,'');if(!n){toast('Enter a phone number in the floating window.');return}const key=sel.value;const m=$('merchant').value.trim()||'the sender',t=defaults[key];const en=t.en(m),bm=t.bm(m),msg=lang==='en'?en:lang==='bm'?bm:en+'\n\n——————————\n\n'+bm;let formatted=n.startsWith('60')?n:'60'+(n.startsWith('0')?n.slice(1):n);if(formatted.length<10||formatted.length>12){toast('Enter a valid Malaysian phone number.');return} $('phone').value=n;$('template').value=key;$('message').value=msg;openWhatsApp(formatted,msg)});}
+$('floatBtn').addEventListener('click',async()=>{if(!('documentPictureInPicture'in window)){toast('Floating window is not supported here. On Android, open Recent Apps, tap the app icon and choose Pop-up view (if available).');return}try{const pip=await window.documentPictureInPicture.requestWindow({width:310,height:250});populateFloatWindow(pip);pip.addEventListener('pagehide',()=>{});}catch(e){toast('Could not open Float Window. Try Android Pop-up View from Recent Apps.')}});
+const savedTheme=localStorage.getItem(THEME_KEY)||'day';document.documentElement.dataset.theme=savedTheme;$('themeBtn').textContent=savedTheme==='night'?'☀':'☾';$('themeBtn').title=savedTheme==='night'?'Switch to Day Mode':'Switch to Night Mode';document.querySelector('meta[name="theme-color"]').content=savedTheme==='night'?'#0F1412':'#0F5132';
+loadSaved();populateCustomTemplates();render();renderSaved();renderLog();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>

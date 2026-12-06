@@ -1,2 +1,2 @@
-# Delivery---Messenger
-My personal delivery messaging app
+# MyMessenger
+A bilingual delivery messaging PWA for WhatsApp and SMS.
